@@ -1,0 +1,59 @@
+import turtle
+import math
+
+# --- 配置部分 ---
+t = turtle.Turtle()
+t.speed(0)        # 设置画笔速度为最快
+t.hideturtle()    # 隐藏画笔图标
+t.getscreen().tracer(0, 0) # 关闭自动刷新，实现瞬间渲染效果（或者加速动画）
+turtle.bgcolor("black")    # 背景设为黑色
+t.color("#FF0000")         # 初始颜色设为红色
+
+# --- 数学公式部分 ---
+# 使用心形参数方程：
+# x = 16 * sin(t)^3
+# y = 13 * cos(t) - 5 * cos(2t) - 2 * cos(3t) - cos(4t)
+def heart_x(t_val):
+    return 15 * math.sin(t_val)**3
+
+def heart_y(t_val):
+    return 12 * math.cos(t_val) - 5 * math.cos(2*t_val) - 2 * math.cos(3*t_val) - math.cos(4*t_val)
+
+# --- 绘制逻辑 ---
+def draw_heart():
+    t.penup()
+    t.goto(0, 0)
+    
+    # 绘制多层爱心，营造层次感
+    # j 代表缩放比例，从内部向外部画
+    for j in range(10): 
+        scale = j * 1.5 # 缩放系数
+        t.color("red")  # 核心颜色
+        if j > 6:
+            t.color("#FF69B4") # 外层用粉色，制造光晕感
+            
+        t.penup()
+        # 遍历角度 0 到 2*pi
+        for i in range(0, 628): # 6.28 约等于 2*pi
+            angle = i / 100
+            x = heart_x(angle) * (15 + scale) # 放大坐标
+            y = heart_y(angle) * (15 + scale)
+            
+            t.goto(x, y)
+            t.pendown()
+        
+        t.penup()
+
+    # 写字
+    t.color("#FFC0CB") # 浅粉色文字
+    t.penup()
+    t.goto(0, -50)
+    t.write("Love You", align="center", font=("Comic Sans MS", 30, "bold"))
+
+# --- 执行绘制 ---
+try:
+    draw_heart()
+    turtle.update() # 刷新屏幕显示结果
+    turtle.done()   # 保持窗口不关闭
+except Exception:
+    pass
